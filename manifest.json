@@ -1,6 +1,6 @@
 {
     "name": "Lettore DAISY",
-    "short_name": "DAISY",
+    "short_name": "Daisy",
     "description": "Lettore di libri DAISY per ipovedenti e non vedenti",
     "lang": "it",
     "start_url": "./",
