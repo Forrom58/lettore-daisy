@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libro parlato · novembre 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+/* Una colonna di lettura scura e poco luminosa: classifica in schede, poi tabella del resto, poi elenco senza voti */
+:root{
+  --bg:#111519; --surface:#171c21; --rule:#252c33;
+  --fg:#a9b2ba; --fg-strong:#c4cbd2; --muted:#79838c;
+  --star:#6e9a90; --star-off:#2b343b;
+  --font-body:"Atkinson Hyperlegible", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-title:"Literata", Georgia, "Times New Roman", serif;
+  color-scheme:dark;
+}
+html{font-size:112.5%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.pagina{max-width:44rem;margin:0 auto;display:flex;flex-direction:column;gap:2.2rem}
+header{display:flex;flex-direction:column;gap:.5rem}
+.occhiello{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--font-title);font-weight:600;color:var(--fg-strong);font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+.intro{margin:0;max-width:62ch}
+h2{font-family:var(--font-title);font-weight:500;color:var(--fg-strong);font-size:1.25rem;margin:0 0 .3rem}
+.sezione-nota{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
+ol.classifica{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.libro{display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem 1rem .6rem}
+.pos{font-family:var(--font-title);font-size:1.5rem;color:var(--muted);text-align:center;line-height:1.3;font-variant-numeric:tabular-nums}
+.corpo{min-width:0;display:flex;flex-direction:column;gap:.3rem}
+.corpo p{margin:0}
+h3{font-family:var(--font-title);font-weight:600;color:var(--fg-strong);font-size:1.2rem;line-height:1.3;margin:0;text-wrap:balance}
+.autore{color:var(--fg)}
+.serie{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.voto{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .55rem}
+.voto strong{color:var(--fg-strong);font-variant-numeric:tabular-nums}
+.stelle{font-size:1.1rem;letter-spacing:.06em;background:linear-gradient(90deg,var(--star) var(--p),var(--star-off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dett{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.trama{max-width:62ch}
+.nota{font-size:.85rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:.6rem}
+.codice{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tabella{overflow-x:auto;border:1px solid var(--rule);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.6rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td{color:var(--fg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--muted);font-size:.8rem}
+.poco{border:1px solid var(--rule);border-radius:4px;padding:0 .3rem;white-space:nowrap}
+ul.senza{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+ul.senza li{border-bottom:1px solid var(--rule);padding-bottom:.55rem}
+ul.senza .t{color:var(--fg-strong)}
+.leggi{align-self:flex-start;margin-top:.35rem;font:inherit;font-size:.9rem;color:var(--fg-strong);background:var(--bg);border:1px solid var(--star-off);border-radius:6px;padding:.35rem .8rem;cursor:pointer}
+.leggi:hover{border-color:var(--star)}
+.leggi:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+.leggi[aria-pressed="true"]{border-color:var(--star);color:var(--star)}
+.leggi.piccolo{display:block;font-size:.8rem;padding:.25rem .6rem}
+.apri{display:inline-block;align-self:flex-start;font-size:1rem;color:var(--fg-strong);background:var(--surface);border:1px solid var(--star);border-radius:8px;padding:.55rem 1rem;text-decoration:none}
+.apri:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+.avviso{font-size:.85rem;color:var(--muted);margin:0}
+footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:.4rem}
+footer p{margin:0;max-width:62ch}
+</style>
+</head><body>
+
+<div class="pagina">
+  <header>
+    <p class="occhiello">Libro Parlato · nuove opere di novembre 2026</p>
+    <h1>I 15 da ascoltare per primi</h1>
+    <p class="intro">Su 91 libri arrivati, ne ho tenuti 33: romanzo (senza i romanzi rosa), poliziesco ed economia, solo primo livello. La classifica usa il voto dei lettori su Goodreads, pesato per il numero di voti; nei primi 15 entrano solo libri con almeno 300 voti.</p>
+    
+    <p class="avviso">Ogni libro ha il tasto «Leggi la trama»: legge ad alta voce la trama completa della mail. Premilo di nuovo per fermare.</p>
+    <p class="avviso" id="noVoce" hidden>Questo browser non permette la lettura ad alta voce.</p>
+  </header>
+
+  <section aria-labelledby="h-top">
+    <h2 id="h-top">Classifica</h2>
+    <p class="sezione-nota">Stelle = voto pesato. Accanto: voto medio e numero di voti su Goodreads.</p>
+    <ol class="classifica">
+<li class="libro">
+  <div class="pos" aria-hidden="true">1</div>
+  <div class="corpo">
+    <h3>Falsa pista</h3>
+    <p class="autore">Michael Connelly · Poliziesco <span class="serie">Stilwell, vol. 2</span></p>
+    <p class="voto"><span class="stelle" style="--p:87%" aria-label="4,3 stelle su 5">★★★★★</span> <strong>4,3</strong> <span class="dett">Goodreads 4,34 · 40.020 voti</span></p>
+    <p class="trama">Il detective Stilwell vede atterrare di notte un aereo su una pista isolata di Catalina Island; l&#x27;intervento finisce male, viene sospeso e indaga da solo.</p>
+    <p class="codice">Codice 102275</p>
+    <button type="button" class="leggi" data-cod="102275" aria-label="Leggi la trama di Falsa pista">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">2</div>
+  <div class="corpo">
+    <h3>Misery</h3>
+    <p class="autore">Stephen King · Poliziesco</p>
+    <p class="voto"><span class="stelle" style="--p:84%" aria-label="4,2 stelle su 5">★★★★★</span> <strong>4,2</strong> <span class="dett">Goodreads 4,22 · 873.737 voti</span></p>
+    <p class="trama">Lo scrittore Paul Sheldon, dopo un incidente, è prigioniero di un&#x27;ammiratrice fanatica che lo costringe a riportare in vita l&#x27;eroina dei suoi romanzi.</p><p class="nota">Su Goodreads è classificato come horror.</p>
+    <p class="codice">Codice 76568</p>
+    <button type="button" class="leggi" data-cod="76568" aria-label="Leggi la trama di Misery">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">3</div>
+  <div class="corpo">
+    <h3>Nomadi</h3>
+    <p class="autore">Gary Jennings · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:82%" aria-label="4,1 stelle su 5">★★★★★</span> <strong>4,1</strong> <span class="dett">Goodreads 4,18 · 877 voti</span></p>
+    <p class="trama">1865, Virginia, finita la guerra di Secessione: una piccola compagnia di circensi gira le strade sognando di diventare un grande circo.</p><p class="nota">Voto dell&#x27;edizione originale completa (Spangle).</p>
+    <p class="codice">Codice 101667</p>
+    <button type="button" class="leggi" data-cod="101667" aria-label="Leggi la trama di Nomadi">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">4</div>
+  <div class="corpo">
+    <h3>Tutto torna</h3>
+    <p class="autore">Juan Gómez-Jurado · Poliziesco <span class="serie">Tutto brucia, vol. 2</span></p>
+    <p class="voto"><span class="stelle" style="--p:81%" aria-label="4,1 stelle su 5">★★★★★</span> <strong>4,1</strong> <span class="dett">Goodreads 4,08 · 8.869 voti</span></p>
+    <p class="trama">Aura Reyes, in carcere, ha dieci minuti per sopravvivere e far partire il piano per riprendersi le figlie e le amiche. Seguito di Tutto brucia.</p><p class="nota">Voto dell&#x27;edizione spagnola principale.</p>
+    <p class="codice">Codice 102157</p>
+    <button type="button" class="leggi" data-cod="102157" aria-label="Leggi la trama di Tutto torna">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">5</div>
+  <div class="corpo">
+    <h3>Vicino a casa</h3>
+    <p class="autore">Michael Magee · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:80%" aria-label="4,0 stelle su 5">★★★★★</span> <strong>4,0</strong> <span class="dett">Goodreads 4,01 · 16.936 voti</span></p>
+    <p class="trama">Sean torna a Belfast con una laurea che non vale nulla e ricade nelle vecchie abitudini, tra notti folli, debiti e lavori precari.</p>
+    <p class="codice">Codice 102161</p>
+    <button type="button" class="leggi" data-cod="102161" aria-label="Leggi la trama di Vicino a casa">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">6</div>
+  <div class="corpo">
+    <h3>Stay true. Tracce di un&#x27;amicizia</h3>
+    <p class="autore">Hua Hsu · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:80%" aria-label="4,0 stelle su 5">★★★★★</span> <strong>4,0</strong> <span class="dett">Goodreads 3,98 · 52.944 voti</span></p>
+    <p class="trama">Il giornalista Hua Hsu racconta l&#x27;amicizia nata all&#x27;università di Berkeley con Ken, così diverso da lui. Memoir, Premio Pulitzer 2023.</p><p class="nota">Libro di memorie, nel catalogo come romanzo.</p>
+    <p class="codice">Codice 101932</p>
+    <button type="button" class="leggi" data-cod="101932" aria-label="Leggi la trama di Stay true. Tracce di un&#x27;amicizia">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">7</div>
+  <div class="corpo">
+    <h3>L&#x27;enigma di Einstein</h3>
+    <p class="autore">José Rodrigues dos Santos · Poliziesco</p>
+    <p class="voto"><span class="stelle" style="--p:79%" aria-label="4,0 stelle su 5">★★★★★</span> <strong>4,0</strong> <span class="dett">Goodreads 3,97 · 12.309 voti</span></p>
+    <p class="trama">1951, Einstein parla di armi nucleari e di Dio; oggi, al Cairo, il crittografo Tomás Noronha insegue un suo manoscritto perduto.</p>
+    <p class="codice">Codice 102055</p>
+    <button type="button" class="leggi" data-cod="102055" aria-label="Leggi la trama di L&#x27;enigma di Einstein">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">8</div>
+  <div class="corpo">
+    <h3>Un tranquillo delitto in campagna</h3>
+    <p class="autore">T. E. Kinsey · Poliziesco</p>
+    <p class="voto"><span class="stelle" style="--p:78%" aria-label="3,9 stelle su 5">★★★★★</span> <strong>3,9</strong> <span class="dett">Goodreads 3,91 · 34.917 voti</span></p>
+    <p class="trama">Inghilterra, 1908: Lady Hardcastle e la sua cameriera si trasferiscono in campagna e trovano un uomo impiccato a una quercia.</p>
+    <p class="codice">Codice 102155</p>
+    <button type="button" class="leggi" data-cod="102155" aria-label="Leggi la trama di Un tranquillo delitto in campagna">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">9</div>
+  <div class="corpo">
+    <h3>L&#x27;amuleto</h3>
+    <p class="autore">Michael McDowell · Poliziesco</p>
+    <p class="voto"><span class="stelle" style="--p:78%" aria-label="3,9 stelle su 5">★★★★★</span> <strong>3,9</strong> <span class="dett">Goodreads 3,91 · 3.956 voti</span></p>
+    <p class="trama">Alabama, 1965: dopo l&#x27;incidente del marito, Sarah vede la suocera regalare un amuleto che semina morte in paese. Horror gotico.</p>
+    <p class="codice">Codice 102220</p>
+    <button type="button" class="leggi" data-cod="102220" aria-label="Leggi la trama di L&#x27;amuleto">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">10</div>
+  <div class="corpo">
+    <h3>Molto felice per te</h3>
+    <p class="autore">Holly Bourne · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:78%" aria-label="3,9 stelle su 5">★★★★★</span> <strong>3,9</strong> <span class="dett">Goodreads 3,90 · 14.840 voti</span></p>
+    <p class="trama">Quattro amiche dell&#x27;università si ritrovano per un baby shower; alla fine della festa la casa va a fuoco e tutte sono sospettate.</p>
+    <p class="codice">Codice 101926</p>
+    <button type="button" class="leggi" data-cod="101926" aria-label="Leggi la trama di Molto felice per te">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">11</div>
+  <div class="corpo">
+    <h3>Morte a Berlino</h3>
+    <p class="autore">M. M. Kaye · Poliziesco <span class="serie">Death in…, vol. 2</span></p>
+    <p class="voto"><span class="stelle" style="--p:78%" aria-label="3,9 stelle su 5">★★★★★</span> <strong>3,9</strong> <span class="dett">Goodreads 3,88 · 1.361 voti</span></p>
+    <p class="trama">Berlino del dopoguerra: Miranda possiede senza saperlo la chiave di un tesoro di diamanti scomparsi, e qualcuno comincia a uccidere.</p>
+    <p class="codice">Codice 102057</p>
+    <button type="button" class="leggi" data-cod="102057" aria-label="Leggi la trama di Morte a Berlino">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">12</div>
+  <div class="corpo">
+    <h3>La bicicletta rubata</h3>
+    <p class="autore">Wu Ming-yi · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:78%" aria-label="3,9 stelle su 5">★★★★★</span> <strong>3,9</strong> <span class="dett">Goodreads 3,88 · 2.389 voti</span></p>
+    <p class="trama">Lo scrittore Ch&#x27;eng cerca la bicicletta del padre scomparso: una caccia al tesoro nella storia di Taiwan del Novecento.</p>
+    <p class="codice">Codice 101736</p>
+    <button type="button" class="leggi" data-cod="101736" aria-label="Leggi la trama di La bicicletta rubata">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">13</div>
+  <div class="corpo">
+    <h3>Morte a Zanzibar</h3>
+    <p class="autore">M. M. Kaye · Poliziesco <span class="serie">Death in…, vol. 4</span></p>
+    <p class="voto"><span class="stelle" style="--p:77%" aria-label="3,8 stelle su 5">★★★★★</span> <strong>3,8</strong> <span class="dett">Goodreads 3,83 · 1.840 voti</span></p>
+    <p class="trama">Giallo del 1959 ambientato a Zanzibar, tra spionaggio, un omicidio e un tesoro nascosto.</p>
+    <p class="codice">Codice 102058</p>
+    <button type="button" class="leggi" data-cod="102058" aria-label="Leggi la trama di Morte a Zanzibar">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">14</div>
+  <div class="corpo">
+    <h3>Storia dell&#x27;uomo che smise di amare i gatti</h3>
+    <p class="autore">Isabelle Aupy · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:76%" aria-label="3,8 stelle su 5">★★★★★</span> <strong>3,8</strong> <span class="dett">Goodreads 3,75 · 1.124 voti</span></p>
+    <p class="trama">Su un&#x27;isola di pescatori i gatti, liberi e di tutti, spariscono all&#x27;improvviso: la comunità deve scegliere se reagire.</p>
+    <p class="codice">Codice 101668</p>
+    <button type="button" class="leggi" data-cod="101668" aria-label="Leggi la trama di Storia dell&#x27;uomo che smise di amare i gatti">▶ Leggi la trama</button>
+  </div>
+</li>
+<li class="libro">
+  <div class="pos" aria-hidden="true">15</div>
+  <div class="corpo">
+    <h3>Operazione Shylock</h3>
+    <p class="autore">Philip Roth · Romanzo</p>
+    <p class="voto"><span class="stelle" style="--p:76%" aria-label="3,8 stelle su 5">★★★★★</span> <strong>3,8</strong> <span class="dett">Goodreads 3,78 · 5.775 voti</span></p>
+    <p class="trama">In Israele Philip Roth incontra un sosia che usa il suo nome, e finisce coinvolto in un&#x27;operazione dei servizi segreti.</p>
+    <p class="codice">Codice 56604</p>
+    <button type="button" class="leggi" data-cod="56604" aria-label="Leggi la trama di Operazione Shylock">▶ Leggi la trama</button>
+  </div>
+</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-resto">
+    <h2 id="h-resto">Fuori dai primi 15</h2>
+    <p class="sezione-nota">In ordine di voto pesato.</p>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>Libro</th><th class="num">Pesato</th><th class="num">Goodreads</th><th class="num">Codice</th></tr></thead>
+        <tbody>
+<tr><td>Storia dell&#x27;Inquisizione<div class="sub">John Edwards · Romanzo</div><div class="sub">Saggio storico, nel catalogo come romanzo.</div><button type="button" class="leggi piccolo" data-cod="72172" aria-label="Leggi la trama di Storia dell&#x27;Inquisizione">▶ Leggi la trama</button></td><td class="num">3,8</td><td class="num">3,30<div class="sub">60 voti <span class="poco">pochi voti</span></div></td><td class="num">72172</td></tr>
+<tr><td>Mille donne prima di noi<div class="sub">Asha Thanki · Romanzo</div><button type="button" class="leggi piccolo" data-cod="102090" aria-label="Leggi la trama di Mille donne prima di noi">▶ Leggi la trama</button></td><td class="num">3,7</td><td class="num">3,63<div class="sub">2.824 voti</div></td><td class="num">102090</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-arg">
+    <h2 id="h-arg">I tuoi argomenti</h2>
+    <p class="sezione-nota">Libri di altri generi (primo livello) la cui trama parla di intelligenza artificiale, domotica, automazione o tecnologia.</p>
+    <ul class="senza">
+<li><span class="t">Il diritto dell&#x27;informazione e della comunicazione nell&#x27;era digitale</span> <span class="sub">Paolo Caretti · Diritto · cod. 101754</span><div class="sub">Manuale di diritto: tratta anche le nuove regole europee, compreso l&#x27;AI Act. Testo universitario, non divulgativo.</div><button type="button" class="leggi piccolo" data-cod="101754" aria-label="Leggi la trama di Il diritto dell&#x27;informazione e della comunicazione nell&#x27;era digitale">▶ Leggi la trama</button></li>
+<li><span class="t">Lo specchio americano</span> <span class="sub">Simone Pieranni · Saggistica · cod. 101924</span><div class="sub">Rapporti culturali tra Cina e Stati Uniti; l&#x27;intelligenza artificiale compare solo come uno dei temi finali.</div><button type="button" class="leggi piccolo" data-cod="101924" aria-label="Leggi la trama di Lo specchio americano">▶ Leggi la trama</button></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-senza">
+    <h2 id="h-senza">Senza voti trovati (16)</h2>
+    <p class="sezione-nota">Libri italiani o appena tradotti che su Goodreads non hanno ancora voti, o di cui non ho trovato la scheda. Non significa che siano brutti.</p>
+    <ul class="senza">
+<li><span class="t">Abbaiare alla luna</span> <span class="sub">Valeria Corciolani · Poliziesco · cod. 101664</span><button type="button" class="leggi piccolo" data-cod="101664" aria-label="Leggi la trama di Abbaiare alla luna">▶ Leggi la trama</button></li>
+<li><span class="t">E come sempre da cosa nasce cosa</span> <span class="sub">Valeria Corciolani · Poliziesco · cod. 101652</span><button type="button" class="leggi piccolo" data-cod="101652" aria-label="Leggi la trama di E come sempre da cosa nasce cosa">▶ Leggi la trama</button></li>
+<li><span class="t">Uno strano omicidio per l&#x27;ispettore Falchi</span> <span class="sub">Elio Corona · Poliziesco · cod. 101936</span><button type="button" class="leggi piccolo" data-cod="101936" aria-label="Leggi la trama di Uno strano omicidio per l&#x27;ispettore Falchi">▶ Leggi la trama</button></li>
+<li><span class="t">Lina e il sasso</span> <span class="sub">Mauro Covacich · Romanzo · cod. 101845</span><button type="button" class="leggi piccolo" data-cod="101845" aria-label="Leggi la trama di Lina e il sasso">▶ Leggi la trama</button></li>
+<li><span class="t">Delitto in cornice</span> <span class="sub">Giancarlo De Cataldo · Romanzo · cod. 101878</span><button type="button" class="leggi piccolo" data-cod="101878" aria-label="Leggi la trama di Delitto in cornice">▶ Leggi la trama</button></li>
+<li><span class="t">Le bambine di Roma</span> <span class="sub">Emanuela Fontana · Romanzo · cod. 101890</span><button type="button" class="leggi piccolo" data-cod="101890" aria-label="Leggi la trama di Le bambine di Roma">▶ Leggi la trama</button></li>
+<li><span class="t">L&#x27;album blu</span> <span class="sub">Yaryna Grusha Possamai · Romanzo · cod. 101920</span><button type="button" class="leggi piccolo" data-cod="101920" aria-label="Leggi la trama di L&#x27;album blu">▶ Leggi la trama</button></li>
+<li><span class="t">La signora Morgenstern e il male</span> <span class="sub">Marcel Huwyler · Poliziesco · cod. 101729</span><button type="button" class="leggi piccolo" data-cod="101729" aria-label="Leggi la trama di La signora Morgenstern e il male">▶ Leggi la trama</button></li>
+<li><span class="t">Mezzanotte a Parigi</span> <span class="sub">Felicia Kingsley · Romanzo · cod. 102146</span><div class="sub">Felicia Kingsley è nota soprattutto per i romanzi rosa; questo è un giallo d&#x27;arte con un ladro gentiluomo, con elementi romantici.</div><button type="button" class="leggi piccolo" data-cod="102146" aria-label="Leggi la trama di Mezzanotte a Parigi">▶ Leggi la trama</button></li>
+<li><span class="t">Joanna degli incanti</span> <span class="sub">Simona Lo Iacono · Romanzo · cod. 101737</span><button type="button" class="leggi piccolo" data-cod="101737" aria-label="Leggi la trama di Joanna degli incanti">▶ Leggi la trama</button></li>
+<li><span class="t">Nel buio della casa</span> <span class="sub">Fiore Manni e Michele Monteleone · Romanzo · cod. 101524</span><button type="button" class="leggi piccolo" data-cod="101524" aria-label="Leggi la trama di Nel buio della casa">▶ Leggi la trama</button></li>
+<li><span class="t">Da quassù</span> <span class="sub">Thomas Pistoia · Romanzo · cod. 102198</span><button type="button" class="leggi piccolo" data-cod="102198" aria-label="Leggi la trama di Da quassù">▶ Leggi la trama</button></li>
+<li><span class="t">La notte delle pantere</span> <span class="sub">Piergiorgio Pulixi · Poliziesco · cod. 100205</span><button type="button" class="leggi piccolo" data-cod="100205" aria-label="Leggi la trama di La notte delle pantere">▶ Leggi la trama</button></li>
+<li><span class="t">Una brutta storia</span> <span class="sub">Piergiorgio Pulixi · Poliziesco · cod. 100203</span><button type="button" class="leggi piccolo" data-cod="100203" aria-label="Leggi la trama di Una brutta storia">▶ Leggi la trama</button></li>
+<li><span class="t">L&#x27;isola dei silenzi</span> <span class="sub">Fabrizio Silei · Poliziesco · cod. 101657</span><button type="button" class="leggi piccolo" data-cod="101657" aria-label="Leggi la trama di L&#x27;isola dei silenzi">▶ Leggi la trama</button></li>
+<li><span class="t">Ed è un poco la notte e un poco l&#x27;alba</span> <span class="sub">Ilaria Tuti · Romanzo · cod. 102134</span><div class="sub">Romanzo storico: Friuli, 1944, invasione cosacca della Carnia.</div><button type="button" class="leggi piccolo" data-cod="102134" aria-label="Leggi la trama di Ed è un poco la notte e un poco l&#x27;alba">▶ Leggi la trama</button></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Fonti: catalogo e trame dalla mail di Libro Parlato Online del 1° dicembre 2026; voti da Goodreads, letti il 1° dicembre 2026 (per Kaye, Bourne, Kinsey e Roth dalla pagina dell&#x27;autore; per Gómez-Jurado dall&#x27;edizione spagnola principale). Amazon e IBS non erano leggibili. Voto pesato = (voti × media + 500 × 3,9) ÷ (voti + 500). Escluso perché romanzo rosa: A cena con Jane Austen (Madeline Bell).</p>
+  </footer>
+</div>
+
+<script>
+const LIBRI = {"101668": {"t": "Storia dell'uomo che smise di amare i gatti", "a": "Isabelle Aupy", "trama": "Su un'isola spazzata dal vento e dalle onde, vive una piccola comunità che ha scelto di ritirarsi dalla frenesia delle città e abbracciare i ritmi del mare. Suoi compagni d'elezione sono i gatti che, di tutti e di nessuno, scorrazzano per i tetti o si acciambellano al calduccio nelle case. I pescatori di aragoste e le merlettaie, il prete filosofo e la comare impicciona, i bambini che rincorrono pecore paffute, il poeta che suona il violino e il vecchio guardiano del faro: in quell'oasi remota, dove hanno scelto di vivere, tutti sono liberi e nessuno si sente abbandonato. Un giorno, però, gli abitanti si svegliano e i gatti non ci sono più. Disperati, chiedono allora aiuto alle autorità del continente, che mandano sull'isola nuovi gatti, molto più mansueti e controllabili. Uno per abitante e dotato di guinzaglio, in modo che non si perda. Solo che non sono affatto gatti. Sono cani. Da portare a spasso tre volte al giorno alla stessa ora, per le medesime vie. Come a creare un'abitudine che distolga dal pensare. Un ordine che favorisca l'obbedienza. Perché basta chiamare gatto un cane affinché tutti dimentichino il passato e si adeguino alla nuova realtà, senza farsi troppe domande. Tutti tranne il vecchio guardiano del faro, che lotta per riportare sull'isola i veri gatti, e con loro la capacità di ribellarsi e sognare"}, "101926": {"t": "Molto felice per te", "a": "Holly Bourne", "trama": "nicki, Lauren, Charlotte e Steffi sono amiche dai tempi dell'università. Ora che hanno superato i trent'anni, la vita le sta inevitabilmente allontanando. Ma quando Charlotte decide di organizzare un baby shower per Nicki, si riuniscono di nuovo per una festa che cambierà le sorti della loro amicizia. In una torrida giornata d’estate inglese, la tensione è palpabile e alla fine della serata tra di loro niente sarà più come prima. Qualcuno ha appiccato un incendio nella casa e tutte sono sospettate... È stata Steffi, felicemente senza figli ma che si sente giudicata dalle amiche per la sua scelta? È stata Charlotte, desiderosa di avere un bambino e gelosa delle amiche che hanno già partorito? È stata Lauren, la cui maternità si sta rivelando molto peggio di quanto avesse mai immaginato? O è stata Nicki stessa, che a dirla tutta non voleva nemmeno una festa? Ognuna si è fatta un’idea diversa dell’accaduto, ma all'indomani dell'incidente, quando la polizia ricollega tutti i fatti, la verità sconvolgerà tutte loro. Molto felice per te è un page turner viscerale, sarcastico e liberatorio che tratta con empatia e realismo i diversi volti dell’esistenza femminile e rivela come la maternità, in tutte le sue forme, incida sulle amicizie tra donne."}, "102275": {"t": "Falsa pista", "a": "Michael Connelly", "trama": "Incaricato di proteggere un'isola solo apparentemente lontana dai mali della terraferma, il detective Stilwell avverte che una minaccia incombe su Catalina Island. Seguendo la soffiata di un informatore, osserva un aereo atterrare nel cuore della notte su una pista isolata tra le montagne. Stilwell e i suoi intervengono ma l'operazione degenera e il detective viene sospeso. Determinato a scoprire chi abbia portato violenza mortale sulla sua isola, Stilwell avvia di nascosto un'indagine personale. Costretto a restare negli uffici dello sceriffo, trova tra gli oggetti smarriti uno zaino mai reclamato: appartiene a una donna scomparsa durante un'escursione quattro anni prima. Ma perché è stato consegnato solo da due mesi? La pista lo porta a incrociare la detective Renée Ballard, che a Los Angeles si occupa di casi irrisolti. Lavorando dalle due rive opposte, i due capiscono presto di essere sulle tracce di un criminale che si diverte a sfidare le autorità. Stilwell, escluso dall'investigazione sulla sua stessa isola, rischia una già precaria posizione pur di seguire un caso dalla portata molto più ampia di quanto avesse immaginato. Avvincente e teso, Falsa pista prosegue la serie ambientata a Catalina Island con la consueta forza narrativa di Michael Connelly."}, "101664": {"t": "Abbaiare alla luna", "a": "Valeria Corciolani", "trama": "È una fredda sera di un maggio che non cede il passo alla primavera quando il corpo senza vita di una giovane donna viene trovato in un bosco di Blavy. Per l’ispettrice Piera Jantet della questura di Aosta si tratta di un lampante caso di omicidio, ma le evidenze si fermano qua: nessun nome, nessuna traccia e, soprattutto, nessun movente. Il vicequestore Pezzolari però è stato chiaro: una settimana per arrivare in fondo alla faccenda, non un giorno in più! Fortuna che Piera Jantet non è certo tipo da lasciarsi scoraggiare da tempi stretti e ostacoli apparentemente insormontabili: la sua settimana è già iniziata male con l’archiviazione di un vecchio caso su un traffico di preziosi che stava seguendo da mesi e con improbabili denunce di strani furti e scomparse “floreali”. Ma proprio mentre tenta di sistemare questi assurdi tasselli, comincerà a prender forma un disegno legato al presente quanto al passato che porterà l’ispettrice Jantet e il fido agente scelto Camagna a confrontarsi di nuovo con l’ex ispettore Jules Rosset, ora nel suo buen retiro piemontese impegnato in un gagliardo progetto in cui ha coinvolto anche l’ignara Alma e l’amico medico legale Orlando Calabrò"}, "101652": {"t": "E come sempre da cosa nasce cosa", "a": "Valeria Corciolani", "trama": "È l’alba di una fresca mattina di settembre quando Jill piomba nel sonno dimenticandosi della piantina di cannabis che gli hanno regalato a un rave. Cinque mesi dopo un vecchio Ford Transit con tre cadaveri e un grosso carico di marijuana si capotta in un bosco nel cuore dell’entroterra ligure. È un’indagine dai contorni sfocati quella in cui si trovano catapultati l’ispettore Jules Rosset e l’inquieta Alma. Finché entrambi si rendono conto che ogni indizio è legato all’altro da un unico filo, verde come quella strana erba allo stesso tempo osteggiata e osannata. Però è anche vero che ogni nuovo spiraglio lascia spazio al potrebbe, perché, si sa: da cosa nasce cosa."}, "101936": {"t": "Uno strano omicidio per l'ispettore Falchi", "a": "Elio Corona", "trama": "Gennaio 1983. Il neo agente della Polizia di Stato Adelio Falchi arriva a Montichiari, nella bassa bresciana. Per lui, cresciuto sotto il sole della Sardegna, la caligine e il freddo pungente sono soltanto i primi nemici. Al Distaccamento di Polizia Stradale impara presto che, dietro ogni incidente, non ci sono solo lamiere contorte, ma anche telefoni che squillano nel cuore della notte, vite spezzate per sempre e famiglie distrutte. Negli anni ’90 la situazione precipita: sulle strade bresciane si consuma la scia di sangue delle stragi del sabato sera. Madri che aspettano invano. Padri chiamati a riconoscere ciò che resta dei propri figli. Lo Stato deve intervenire, dare un segnale forte per fermare quella carneficina – e Falchi si ritrova in prima linea, rischiando di sacrificare la propria vita privata. Le nuove norme e strumenti adeguati aprono una lotta dura, senza esclusione di colpi, contro la guida forsennata alterata da alcol e droghe. Con la promozione a ispettore, però, un nuovo incubo lo travolge: a Desenzano del Garda viene assassinata la giovane escort rumena Alina Ciobanu. Un delitto inspiegabile. Nessun movente. Nessun sospettato. E il PM sceglie proprio lui per collaborare a un’indagine che si preannuncia di difficile soluzione. Il caso si intreccia con una violenta rapina in banca a Manerbio e con gli interessi di due affascinanti donne dell’alta società bresciana. Per Falchi inizia così una serrata ricerca dell’uomo: prima al parco Ducos di Brescia, poi – sempre più incalzante – tra le strade di Castiglione delle Stiviere. Un thriller intenso e profondamente umano, ispirato a esperienze reali, che racconta non solo la caccia a un assassino… ma le ferite invisibili che ogni tragedia lascia dietro di sé."}, "101845": {"t": "Lina e il sasso", "a": "Mauro Covacich", "trama": "Lina è una bambina di nove anni, è diversa dai suoi compagni di scuola ma è capace di accendere il cosmo intorno a lei. Sua madre Elena, dopo la separazione dall’ex marito, la cresce nella periferia di Roma insieme al nuovo compagno, Max, uno scrittore in crisi. Max si affeziona a Lina, va a prenderla a scuola, le racconta le fiabe, la osserva complice dei suoi misteriosi comportamenti e, soprattutto, la difende dalle cattiverie del mondo. Nel frattempo Carlotta, l’ex di Max, affianca alla sua carriera di colta intervistatrice di successo una vita parallela di trasgressivi incontri notturni, finché i due mondi non sembrano pericolosamente incontrarsi. Nell’impossibile equilibrio di queste forze, ogni piccolo accadimento può generare un terremoto che apre all’amore i corpi dei protagonisti, nella forma dolce di un mazzo di rose inviato da un ammiratore segreto, o in quella terribile di un marchio d’infamia. Mauro Covacich compone un romanzo dalla geometria perfetta, una favola moderna sulle combinazioni imprevedibili dei sentimenti che riscrivono le nostre vite, rischiarata da una bambina la cui luce brilla, acceca, colpisce. Seguendo la scia di Lina, inevitabilmente, ci ritroviamo addosso un poco della polvere iridescente che semina tra queste pagine."}, "101878": {"t": "Delitto in cornice", "a": "Giancarlo De Cataldo", "trama": "Il mondo dell'arte contemporanea romano è sconvolto dall'inquietante morte di una sua controversa protagonista. L'ambiente, si sa, è popolato da soggetti celebri e imprevedibili, pane per i denti di Manrico Spinori, abituato a risolvere situazioni intricate. Tra personaggi eccentrici, critici vanesi e collezionisti capricciosi, l'imperturbabile Pm melomane dovrà far luce su un mistero che sfida tanto la sua razionalità quanto il suo gusto estetico. Verena Rex, provocatoria artista esperta in scarificazione, viene rinvenuta senza vita nel capannone dove filmava le sue performance. Causa del decesso: un taglio alla giugulare. Nessuno sa niente, nessuno ha visto niente; computer e cellulare della vittima sono spariti. È stato un incidente o Verena ha inscenato un suicidio «artistico»? Mentre sul mercato le quotazioni delle sue opere salgono vertiginosamente, un secondo delitto complica la vicenda. Ma, per fortuna, ad aiutare Manrico Spinori nelle indagini c'è una formidabile squadra: formata solo da donne. Il contino avvertiva, in quella storia, una nota falsa, una dissonanza vaga che non era ancora riuscito a individuare. E quanto all'orizzonte musicale, silenzio assoluto. In piú di un'occasione l'opera era venuta in suo soccorso, suggerendogli una soluzione che, per quanto improbabile, si era poi rivelata quella giusta. Ma stavolta."}, "72172": {"t": "Storia dell'Inquisizione", "a": "John Edwards", "trama": "L'Inquisizione spagnola è da sempre sinonimo di violenza e intolleranza. Di fatto non c'erano eretici in Spagna, e l'Inquisizione si scagliò contro i marrani, gli ebrei convertiti, sospettati di fare ritorno a pratiche religiose israelite. Oltre duemila persone vennero arse vive, centinaia di migliaia vennero sottoposte a torture e abusi di ogni tipo. In questo libro, dedicato alla situazione spagnola ma anche agli altri paesi europei e alle colonie extraeuropee, l'autore analizza realtà storica e miti dell'Inquisizione, chiarendo le motivazioni profonde – storiche, sociali e psicologiche – di un fenomeno così vasto e discusso."}, "101890": {"t": "Le bambine di Roma", "a": "Emanuela Fontana", "trama": "La saga di Giulia e Selene: la storia di un'amicizia capace di sfidare il potere. Appassionante come L'amica geniale, ma ambientata nella Roma di Augusto. Giulia e Selene non sono due bambine qualunque, nella Roma del I secolo avanti Cristo. La prima è l'unica figlia di Ottaviano Augusto, l'uomo che il popolo romano considera un Dio; la seconda è figlia dell'amore scandaloso tra Marco Antonio e Cleopatra. Quando la coppia, sconfitta da Ottaviano ad Azio, si toglie la vita, Selene e il suo fratello gemello vengono condotti a Roma e fatti sfilare come bottino di guerra nel corteo trionfale. È lì che Giulia vede Selene per la prima volta, e ne rimane profondamente colpita: i lunghi capelli scuri sciolti sulle spalle e il portamento fiero, nonostante a soli dieci anni abbia già perso tutto. Ottaviano, in un atto di clemenza, decide di accogliere i gemelli nella sua domus. E in quella dimora, già affollata di fratellastri e cugini di tutte le età, Giulia riesce a fare breccia nei silenzi di Selene, conquistando lentamente la sua fiducia. All'ombra dell'antico odio tra i padri, nasce un'amicizia inattesa e tenace, che cresce, cambia, si incrina e si ricuce continuamente. Sono diversissime in tutto: Selene ha ereditato il fascino della madre e ha un'indole malinconica e riflessiva; Giulia è impetuosa, capace di rivaleggiare coi maschi e di sfidare le regole. Intorno a loro, una vera e propria famiglia allargata percorsa da tensioni sotterranee, amori che non si possono dire - come quello tra Giulia e Iullo, l'unico figlio maschio di Antonio risparmiato da Ottaviano - e unioni dettate da logiche di potere, come il matrimonio a cui lei stessa verrà destinata per dare un erede a suo padre, l'Augusto. Fuori dalla domus, una Roma splendida che attraversa la sua \"età dell'oro\", celebrata dai poeti e dalla propaganda, apparentemente in pace ma in realtà minacciata da intrighi e congiure. Alternando il racconto principale con il silenzio e la solitudine dell'esilio di Giulia a Ventotene, Le bambine di Roma segue le protagoniste fino alla soglia dell'età adulta, accompagnandole nei primi grandi mutamenti che sconvolgono e dividono le loro vite e i mondi - Occidente e Oriente - di cui sono figlie. Dopo la fortunata accoglienza ricevuta dal suo romanzo La correttrice, Emanuela Fontana ci sorprende con una narrazione dal respiro ampio, che attinge alle fonti classiche per raccontare una grande amicizia femminile legata a doppio filo con la Storia e insieme senza tempo, universale."}, "102157": {"t": "Tutto torna", "a": "Juan Gómez-Jurado", "trama": "Dopo Tutto brucia, l’universo Regina Rossa continua a espandersi con il grande ritorno di Aura, Mari Paz e Sere: tre donne pronte a tutto. Tutto ciò di cui Aura Reyes ha bisogno è rimanere viva altri dieci minuti. Non è un compito facile. Le altre sono quattro, sono più forti e lei – una figura accerchia- ta, nel cortile del carcere – non è mai stata brava a difendersi. O forse sì. Perché Aura deve riprendersi le sue figlie. E anche le sue amiche. È per questo che ha elaborato un piano che inizierà tra dieci minuti. Quindi no. Non ha intenzione di morire oggi. Fuori dal carcere la aspetta una nuova sfida: dovrà vedersela con i Dorr, una potente famiglia che nasconde molti segreti, la cui ultima erede, Irma, regge le fila di un misterioso Circolo. E c’è una preziosa valigetta da recuperare. Non si sa che cosa contenga, ma di certo il suo contenuto è potenzialmente esplosivo... Un piano impossibile. Una fuga senza tregua. Farsi catturare non è un’opzione"}, "101920": {"t": "L'album blu", "a": "Yaryna Grusha Possamai", "trama": "Nella notte tra il 25 e il 26 aprile 1986 uno dei reattori della centrale nucleare di Chernobyl, nell’attuale Ucraina, esplode liberando nel cielo un’immensa nube tossica, densa quanto il silenzio del governo di Mosca sull’accaduto. Nonostante l’assoluta sottovalutazione del rischio da parte delle istituzioni, due giovani genitori si mettono in viaggio nella loro Zaz rossa per far nascere la loro bimba lontano da quella nube, nella Casa con il vitigno sul confine con la Moldavia. Sono due insegnanti, innamorati della letteratura ucraina ma costretti a coltivarla quasi in segreto, come accade con il proibitissimo Natale, al punto che realizzano con il pirografo il ritratto di Lesia Ukrainka – la più grande poetessa di lingua ucraina, la cui intera opera fu messa al bando dai bolscevichi – e lo conservano “quasi fosse l’icona di una Madonna senza figlio”. Yaryna vive la sua infanzia nella Casa di sabbia, che si sbriciola attorno ai suoi abitanti come quasi tutto nell’allora Unione Sovietica, in un clima di operosa serenità. E, appena raggiunta l’età giusta, raggiunge la Casa nell’aria: lo studentato dell’università di Kyiv dove finalmente anche lei studia letteratura appassionandosi a quella italiana. Nel frattempo, il muro di Berlino è caduto e anche in Ucraina fioriscono movimenti spontanei: la Rivoluzione arancione e la Rivoluzione della dignità, detta anche Euromaidan, che conducono il Paese a essere l’attuale democrazia, sono le tappe di una formazione che è al tempo stesso civile e personale. Struggente testimonianza autobiografica e al tempo stesso coraggiosa trasfigurazione narrativa della vicenda di un popolo intero – ma anche di tutti noi che crediamo nei valori della libertà e dell’autodeterminazione dei popoli – L’album blu è un romanzo pieno di fierezza e di poesia, che attraverso le storie dei suoi protagonisti ci apre gli occhi sulla grande Storia e, con la forza della letteratura, ci chiede di prendere posizione."}, "101932": {"t": "Stay true. Tracce di un'amicizia", "a": "Hua Hsu", "trama": "Vincitore del Premio Pulitzer 2023 Quando Hua Hsu incontra per la prima volta Ken in una stanza dello studentato di Berkeley, lo odia. Membro di una confraternita, con pessimi gusti musicali e vestito Abercrombie & Fitch, Ken sembra esattamente come tutti gli altri, un tipo troppo mainstream che agli occhi del diciottenne Hua, che invece cura una propria fanzine e frequenta negozi di dischi indie, rappresenta tutto ciò a cui si oppone. L’unica cosa che Hua, figlio di immigrati taiwanesi, e Ken, la cui famiglia nippo-americana vive negli Stati Uniti da generazioni, hanno in comune è che la cultura americana non sembra avere un posto per nessuno dei due, in qualunque modo la affrontino. Ma nonostante le prime impressioni, Hua e Ken creano un legame, un’amicizia costruita sulle conversazioni notturne e nei viaggi in macchina lungo la costa californiana, condividendo successi e umiliazioni della vita universitaria di tutti i giorni. E poi, in un modo violento e insensato, Ken non c’è più, ucciso durante un furto d’auto, dopo meno di tre anni dal loro primo incontro. Deciso a conservare tutto ciò che gli era rimasto di uno dei suoi amici più cari – le tracce dei suoi ricordi – Hua si è dedicato alla scrittura. Stay True è il libro a cui ha lavorato da allora. Una storia di formazione che racconta sia l’ordinario che lo straordinario, un memoir su cosa significa crescere e muoversi nel mondo alla ricerca di un senso e di un’appartenenza."}, "101729": {"t": "La signora Morgenstern e il male", "a": "Marcel Huwyler", "trama": "Legge e giustizia non sono la stessa cosa, ne è convinta l'insegnante in pensione Violetta Morgenstern. Ecco perché ha trovato un modo originale di passare il tempo libero: uccidere i malfattori in modi creativi. Ed è così brava nel suo hobby che riceve una misteriosa e irrinunciabile offerta da una speciale unità dei servizi segreti svizzeri, la Tell: dovrà compiere omicidi su commissione. Violetta affiancata da Miguel, esperto collaboratore, avrà bisogno di tutto il suo sangue freddo e capacità di improvvisazione per liberare il mondo da un oscuro criminale che si diverte a seminare delitti."}, "101667": {"t": "Nomadi", "a": "Gary Jennings", "trama": "È il 1865, si è appena conclusa la lunga e sanguinosa guerra di Secessione e un gruppo di circensi percorre le strade della Virginia alzando il tendone dove capita. Ma la loro incerta esistenza è sorretta dalla tenace convinzione di poter diventare un grande circo, girare il mondo, raggiungere la fama. Si tratta di una certezza che il tempo avvererà o l'illusione di un sogno?"}, "102058": {"t": "Morte a Zanzibar", "a": "M. M. Kaye", "trama": "Trama riassunta da Claude da schede e recensioni online, perché la mail non ha la trama. Giallo di M. M. Kaye uscito nel 1959, ambientato nell'isola di Zanzibar negli anni Cinquanta. Una giovane donna inglese si trova coinvolta in un intrigo con spionaggio, un omicidio e la ricerca di un tesoro nascosto, insieme a un giovane di nome Lash. Come gli altri libri della serie Death in..., unisce mistero, descrizioni di luoghi esotici e un filo di romanticismo."}, "102057": {"t": "Morte a Berlino", "a": "M. M. Kaye", "trama": "Miranda brad fa un viaggio di piacere nella berlino del dopoguerra, ancora segnata dalle cicatrici dei bombardamenti.quando un vecchio generale le racconta una strana storia di diamanti scomparsi, la ragazza non si rende conto che un ciondolo portafortuna di cui è in possesso puo' essere la chiave per ritrovare il favolo tesoro.un tesoro per il quale qualcuno è disposto anche a uccidere.la prima vittima è il vecchio generale, poi tocca a una cameriera,poi a una governante dal passato oscuro, poi.."}, "76568": {"t": "Misery", "a": "Stephen King", "trama": "Trama riassunta da Claude dalle schede del libro su Goodreads. Paul Sheldon è un autore di successo, famoso per la serie di romanzi con l'eroina Misery Chastain. Stanco di lei, nell'ultimo libro la fa morire. Poco dopo ha un incidente d'auto: a salvarlo è Annie Wilkes, infermiera e sua ammiratrice fanatica, che lo porta a casa sua e lo cura con forti antidolorifici. Quando Annie scopre che Misery è morta, si infuria: tiene Paul prigioniero, immobilizzato e torturato, e lo costringe a scrivere un nuovo romanzo che riporti in vita Misery."}, "102146": {"t": "Mezzanotte a Parigi", "a": "Felicia Kingsley", "trama": "A un anno dal suo debutto come ladro di opere d’arte, Nick Montecristo si è conquistato fama e fiducia da parte di tutti i più grandi collezionisti mondiali. Giovane, astuto e anche molto affascinante, tra una missione e l’altra Nick vive tra Montecarlo e le grandi capitali europee, ma per lui i giorni di vacanza sono contati. Non uno ma ben due clienti richiedono il suo intervento per trovare una preziosa parure di gioielli che le loro famiglie si contendono da secoli. Così Nick parte alla volta di Parigi per scoprire che, come base di partenza delle sue ricerche, ha poco più di qualche mito urbano e qualche leggenda tramandata dagli eredi. Quella che pensava fosse una missione facile e veloce si rivela essere una trama fitta di mistero e tessuta con segreti che affondano le radici in scandali di portata storica. Per di più, Nick capisce a malapena il francese e la nipote della sua cliente, che dovrebbe aiutarlo, sembra tutto fuorché collaborativa. La ragazza infatti è concentrata solo sul suo provino per entrare nel corpo di ballo dell’Opéra Garnier e appare immune allo charme magnetico di Nick. I due, però, non sanno che i loro destini sono legati a uno degli enigmi irrisolti più grandi della storia dell’arte… e se insieme riuscissero a risolverlo?"}, "102155": {"t": "Un tranquillo delitto in campagna", "a": "T. E. Kinsey", "trama": "Inghilterra, 1908. Quando Lady Emily Hardcastle e la sua cameriera Florence Armstrong si trasferiscono nel villaggio di Littleton Cotterell, cercano una vita più tranquilla. Quello che trovano è un cadavere appeso a una quercia nel bosco. La polizia locale è convinta di aver capito tutto. Lady Hardcastle è convinta del contrario. Con la mente acuta di una scienziata e la saggezza di chi ha girato il mondo – e ne è tornata con qualche cicatrice – Lady Hardcastle non riesce infatti a ignorare le incongruenze che gli altri preferiscono non vedere. E in questo è aiutata dalla pragmatica Florence, esperta di arti marziali nonché l’unica in grado di pettinare la sua padrona in modo adeguato. Poi, durante la festa per il fidanzamento della giovane Clarissa Farley-Stroud, un musicista viene trovato morto in biblioteca. E uno smeraldo di valore inestimabile – con una storia che attraversa il Nepal, l’India e i salotti dell’aristocrazia inglese – scompare nel nulla. Tra poliziotti incapaci, nobili decaduti, loschi mercanti d’arte e cittadini integerrimi, Lady Hardcastle e Florence si muovono con ironia tagliente e un metodo infallibile: osservare, dedurre, e non farsi mai ingannare dalle apparenze. E così, con l’aiuto di qualche bicchiere di brandy e di una buona dose di coraggio, si addentrano in un labirinto di menzogne, furti e omicidi e ne escono vincitrici. Perché anche i villaggi più sonnolenti hanno i loro scheletri. Ma Lady Hardcastle li trova sempre… di solito prima del tè delle cinque."}, "101737": {"t": "Joanna degli incanti", "a": "Simona Lo Iacono", "trama": "Palermo, 1640. Una monaca carmelitana è rinchiusa nelle prigioni della Santa Inquisizione in attesa di conoscere il motivo del suo arresto. Per rassicurare un misterioso compagno di cella, inizia a raccontare, perché una buona storia svia la solitudine e ingannala morte. Joanna De Austa, questo il suo nome, ha avuto un’infanzia segnata dalla perdita di un padre avventuriero e dalla presenza di una madre afflitta dalla vedovanza e priva di slanci. Ma lo zio vescovo è stato per lei un mentore straordinario: di mente aperta e anticonformista, conoscitore dei libri proibiti, le ha trasmesso l’amore per la poesia, le arti e le lingue straniere. E ha protetto la sua amicizia con Nucidda, la figlia della governante, una bambina cieca da cui Joanna ha imparato un nuovo modo di vedere, che non ha bisogno dello sguardo. Questa profonda sapienza la guiderà in un’impresa capace di riscattarla da una vita difficile e dalla gabbia di un matrimonio imposto. Con un’intuizione del tutto innovativa per il suo tempo, Joanna fa della cartiera di famiglia una piccola casa editrice, dimostrando di saper unire la passione per i libri al talento imprenditoriale"}, "102161": {"t": "Vicino a casa", "a": "Michael Magee", "trama": "Anthony, il fratello di sean, è un tipo tosto. quando erano bambini, la madre cercava di tenerlo lontano dai guai, ma senza successo. sean doveva essere diverso, doveva andarsene lontano e non tornare mai più. ma sean torna. torna a belfast, dove i posti di lavoro sono sempre meno, la sua laurea non ha valore e nessuno lo considera. torna, suo malgrado, alle vecchie abitudini: notti folli, prestiti non restituiti, affitti non pagati, lavori occasionali che falliscono. torna in queste strade lacerate, dove la prosperità promessa dalla pace non è mai arrivata. torna dai suoi fratelli, dalla madre e da tutte quelle cose di cui non parlano mai. finché una sera, a una festa, esausto e circondato da estranei che lo prendono in giro, commette un grosso errore che fa precipitare tutto nel caos. il romanzo racconta le conseguenze di quella notte, mentre sean cerca di dare un senso a ciò che è diventato e di confrontarsi con le relazioni che lo hanno formato, nel bene e nel male. attingendo alla propria esperienza, michael magee esplora la mascolinità contemporanea plasmata dal luogo e dalla classe, dal trauma individuale e collettivo, dal silenzio e dalla violenza, ma anche dal coraggio, dalla lealtà e dalla volontà di sopravvivere. scrive delle complesse forme di amore che esistono in una famiglia, tra fratelli, tra madre e figlio. scrive dell'intimità dell'amicizia maschile e della dolorosa sensazione di non appartenere più alle persone con cui si è cresciuti. e scrive, con intelligenza e umanità sorprendenti, della povertà e della criminalità che minacciano i giovani della classe operaia, e della lotta per liberarsene."}, "101524": {"t": "Nel buio della casa", "a": "Fiore Manni e Michele Monteleone", "trama": "C'erano una volta Noah, Allison e la loro nuova splendida casa. Potrebbe essere l'incipit di una favola. Invece è l'inizio di un incubo. Un horror tutto italiano con echi nel mondo del fumetto e una grande storia d'amore. 2015 . Tutto comincia con una stupenda e antica dimora di campagna e con i sogni di una giovane coppia, Allison e Noah, che progettano di costruire lì la loro famiglia. Ma le case, soprattutto le più belle, spesso nascondono segreti e, anziché un futuro, la casa regala loro una tragedia. 2019 . Noah scopre che altre case infestate, come la sua, sono sparse per tutto il suolo americano. Queste dimore sono state trasformate in trappole per fantasmi da un oscuro personaggio: l'Architetto. Noah si mette sulle sue tracce con un aiuto speciale: il fantasma di Allison che, per un'anomalia, o forse per amore, è rimasto legato a lui. Non basta una mano di vernice per contenere l'oscurità imprigionata tra le mura di questa casa."}, "102220": {"t": "L'amuleto", "a": "Michael McDowell", "trama": "Pine Cone, Alabama, 1965. Dean Howell sta per essere inviato in Vietnam, quando un orribile incidente lo riduce a un vegetale. Da quel momento, la vita di sua moglie Sarah diventa un inferno: oltre al marito, dovrà occuparsi anche della suocera, Jo, una donna pretenziosa e crudele da cui sgorga inesauribile un fiume di odio per la sorte capitata al figlio. Un giorno, Jo regala un amuleto a colui che ritiene il vero responsabile, e strani eventi si mettono in moto: una danza macabra di maledizioni e disgrazie, orrori e omicidi. Man mano che il panico dilaga, Sarah dovrà affrontare una realtà impossibile. E mettere le mani sull’amuleto: prima che le morti diventino una strage, che la vendetta rada al suolo l’intera città."}, "102198": {"t": "Da quassù", "a": "Thomas Pistoia", "trama": "L'intera vicenda si svolge in cima a un palazzo. Mario è disperato. Sua moglie è morta. Fatimah è disperata. Tra razzismo e pregiudizi, fa una vita di fatica e sacrifici. Pier è disperato. È un vigile del fuoco in gamba, ma ossessionato dal rimorso per le vite che, a volte, non riesce a salvare. Profondamente diversi ma ugualmente tormentati, per un capriccio del caso o del destino, i tre protagonisti si ritrovano insieme in cima al palazzo. Lentamente, scoprono di avere molto in comune. La condivisione della loro disperazione li aiuterà ad affrontare una grave minaccia che incombe su di loro?"}, "100205": {"t": "La notte delle pantere", "a": "Piergiorgio Pulixi", "trama": "Per proteggere la sua squadra da uno scandalo di crimini e corruzione, l'ispettore Mazzeo finisce in carcere. Ma il suo sacrificio non può fermare le conseguenze di anni di crimini. I suoi uomini, infatti, hanno messo le mani su una partita di droga sbagliata, e lui da dietro le sbarre non può fare nulla. L'unica alternativa è scendere a patti con la legge imbarcandosi in una missione sporca e suicida. In un crescendo di violenza, vendette e corruzione, Mazzeo dovrà decidere da che parte stare, perché questa volta non c'è in gioco soltanto il distintivo, ma la vita. Il poliziotto corrotto e le sue pantere tornano con un dramma poliziesco dal ritmo adrenalinico, ricco di suspense."}, "100203": {"t": "Una brutta storia", "a": "Piergiorgio Pulixi", "trama": "Quella dell'ispettore Biagio Mazzeo non è una famiglia normale. È una famiglia composta solo da poliziotti. Un clan molto unito. Un branco dove si combatte insieme contro il crimine. Ma Mazzeo e i suoi ragazzi non sono poliziotti comuni: sono una banda di sbirri corrotti in seno alla Narcotici, che hanno preso il controllo delle strade col pugno di ferro. Mazzeo guida i suoi come se fosse un patriarca mafioso e farebbe qualsiasi cosa pur di salvaguardare l'integrità della sua famiglia: anche andare contro i suoi superiori o uccidere. Quando si presenta loro il colpo della vita, quello che potrebbe renderli tutti dei milionari, Mazzeo e la sua squadra non si tirano indietro. Ma il caso vuole che sulla loro strada spunti il cadavere di un criminale ceceno, non un delinquente qualsiasi, bensì il fratello di Sergej Ivankov, un potente mafioso ex leader della guerriglia di liberazione della Cecenia. Ivankov e il suo clan si recano in Italia in cerca di vendetta: quella che scateneranno contro Mazzeo e i suoi uomini sarà una guerra senza pietà."}, "56604": {"t": "Operazione Shylock", "a": "Philip Roth", "trama": "Nella sua burrascosa carriera, Philip Roth ci ha abituato alle più spericolate acrobazie narrative, ma mai ha osato tanto quanto in Operazione Shylock, dove, per dire e fare tutto ciò che vuole, ha sentito il bisogno di misurarsi con il suo più temibile avversario: un altro Philip Roth – stesso nome e stessi connotati, solo il nomignolo Moishe Pipik a distinguerlo da sé. Mai il tema del Doppio è stato usato in un romanzo con un tale autolesivo virtuosismo. Roth azzanna sé stesso come essere umano, come ebreo, come Philip Roth, e non si accontenta di una libbra di carne. Come congegnare, altrimenti, una spy story che tiene insieme il Mossad, il processo al mostro di Treblinka, il recupero dopo un crollo psichico da Halcion, l’incontro-scontro con ebrei e palestinesi in una Gerusalemme pattugliata dall’esercito israeliano, il faccia a faccia ustorio con l’altro Philip Roth – un megalomane che per salvare gli ebrei ashkenaziti da un probabile prossimo sterminio si fa propugnatore di una nuova diaspora, uno spregiudicato controesodo verso i paesi europei d’origine – e con la sua procace, concupita compagna? Sfoggiando una lingua viscerale e insieme altamente speculativa, Roth combina in queste pagine la più spiritata, isterica commedia nera con il dramma di popoli e di singoli individui lacerati, e mette in scena una mirabolante due-giorni a Gerusalemme che – incredibile a dirsi – fa anche ridere."}, "102055": {"t": "L'enigma di Einstein", "a": "José Rodrigues dos Santos", "trama": "Un manoscritto perduto, una verità che non deve essere rivelata Cosa aveva scoperto Albert Einstein? Princeton, 1951. La CIA sta ascoltando la conversazione privata tra David Ben-Gurion, primo ministro di Israele, e Albert Einstein, lo scienziato ebreo famoso in tutto il mondo. Al centro della discussione ci sono due argomenti delicati: le armi nucleari e l’esistenza di Dio. Il Cairo, giorni nostri. Tomás Noronha, crittografo di grande esperienza, è in compagnia di una donna affascinante, Ariana Pakravan, che gli affida una missione per conto del governo iraniano: svelare i segreti contenuti in un manoscritto di Einstein mai venuto alla luce. L’enigma di Einstein è un libro unico che riesce a fondere avventura, thriller, scienza, religione. Un viaggio affascinante alla ricerca dell’essenza dell’universo e dei suoi reconditi significati."}, "101657": {"t": "L'isola dei silenzi", "a": "Fabrizio Silei", "trama": "Settembre 1938. Mentre a Roma Mussolini consolida il suo potere con una politica che sfocerà presto nelle leggi razziali, dal piroscafo Pianosa sbarcano a Capraia un condannato con lo sguardo da assassino, un entomologo a caccia di farfalle e un sacerdote sulle tracce degli antichi monaci eremiti vissuti sull'isola.Un'isola di sassi e polvere, cespugli e profumi. E un'isola che nasconde. Tanto, forse anche troppo. Da mesi ormai si è persa ogni traccia di un giovane detenuto della colonia penale agricola, scomparso in circostanze che nessuno sembra in grado di chiarire, nemmeno l'inchiesta ufficiale, giunta a una conclusione tutt'altro che convincente. Nella quiete di Capraia, fra le stradine silenziose, ogni finestra cela occhi che scrutano, orecchie che ascoltano, e ben presto si inizia a dubitare di chi fa troppe domande: ci sarà qualcuno di cui potersi fidare? Oppure a ogni domanda si mette a rischio la propria stessa vita? Col passare dei giorni, gli eventi si susseguono rapidi e imprevedibili, svelando relazioni e intrighi inimmaginabili, protetti dai silenzi senza tempo dell'isola"}, "102090": {"t": "Mille donne prima di noi", "a": "Asha Thanki", "trama": "«Quando sono cresciuta abbastanza per domandarle se quelle storie erano doni o sciagure, ha scosso il capo. “Sono un retaggio”, mi ha risposto». Tra l’India del passato e la New York di oggi, le vicissitudini di tre donne legate dal sangue, dall’arte, dal dolore. E, soprattutto, da un arazzo ricamato capace di intervenire magicamente sul tempo e custodire la memoria per generazioni. Ayukta, una giovane artista che vive a Brooklyn, decide di rivelare alla moglie Nadya qualcosa che non ha mai confessato a nessuno. Da secoli le donne della sua famiglia ereditano un drappo che conferisce loro uno straordinario potere, quello di tramandare i ricordi e modellare il mondo in base ai propri desideri. Per le due inizia così un racconto fantastico che ripercorre interi decenni di amore, perdita, sofferenza e rinascita: dall’infanzia di Amla, la nonna di Ayukta, cresciuta felice a Karachi e poi emigrata in Gujarat durante la Spartizione, alle vicende di Arni, sua figlia, vissuta in un periodo di profonde disuguaglianze, distinzioni di classe e lotte studentesche. Ma ripercorrendo quella processione di antenate, reali o mitiche, l’arazzo, come tutti gli oggetti incantati, si rivela allo stesso tempo un dono meraviglioso e una maledizione straziante."}, "102134": {"t": "Ed è un poco la notte e un poco l'alba", "a": "Ilaria Tuti", "trama": "Scappa, Serafina. È con queste parole che l’anziano Geremia, in un pomeriggio caldo di sole, mi mette in allarme. Ma ancora non posso immaginare che questa terra sta per mutare volto e temperamento, forse per sempre. Nella Zona libera della Carnia, finora, la guerra è stata una tempesta distante, che ha strappato gli uomini dai nostri paesi ma non ha ancora lacerato del tutto gli animi. Quello in arrivo è però un vento nuovo e spaventoso, che soffia da Est e porta sconvolgimenti. E da oltre il grande fiume giungono infine carovane di cavalieri delle steppe, con copricapi di pelliccia e lunghe spade ricurve, che entrano nelle nostre case prendendone possesso. La nostra terra è la loro terra promessa, questa non è un’invasione ma un insediamento. Io, che da sempre abito un luogo di confine, chiamata a custodire i respiri e a evocarli; io, che da sempre ho in me il cuore delle donne che mi hanno preceduto e il soffio della donna che voglio essere; io vivo con sgomento questi giorni fatti di fuochi da campo accesi sulle assi dei pavimenti lustri, di animali riparati nelle cucine, di saccheggi e violenze. Ma vedo anche la meraviglia dei cammelli che pascolano nei campi, lo stupore fanciullesco degli invasori nel salire su una bicicletta, le danze russe nelle piazze, alla luce di antichi fuochi, le loro donne guerriere, i canti liturgici ortodossi, lo splendore delle icone. Io, che sono ombra, non posso più stare al liminare: devo farmi luce, in questa lunga notte, per trovare l’alba."}, "101736": {"t": "La bicicletta rubata", "a": "Wu Ming-yi", "trama": "Il padre dello scrittore Ch’eng è scomparso da molti anni senza lasciare traccia. O almeno così sembrerebbe finché un lettore di uno dei libri di Ch’eng non si accorge di un particolare: e la bicicletta del padre, che fine ha fatto? Le sorti della famiglia sono spesso state dettate dalle biciclette, soprattutto quelle rubate, e così Ch’eng si mette a cercare la Hsing-fu del padre. Ne nasce una misteriosa e caleidoscopica caccia al tesoro, nella quale ogni nuovo personaggio possiede un indizio, in un viaggio a ritroso nei meandri del passato. Dai negozi di rigattieri allo zoo di Taipei passando per le giungle birmane, questo singolare romanzo sul tema della memoria, della perdita e dei legami familiari racconta con voce poetica e dolente un secolo di storia taiwanese. Tra le tante parole con cui si indicano le biciclette a Taiwan, la famiglia del narratore preferiva l'espressione locale thihbé, cavallo di ferro, e i cavalli di ferro avevano influenzato il suo destino. Il furto di una bicicletta, infatti, aveva spesso scandito nascite e morti. Così, alla scomparsa del padre, al narratore era venuto naturale pensare che, se avessero trovato la bicicletta con cui era sparito, avrebbero trovato anche lui. Ma il suo cavallo di ferro era irrintracciabile. Solo molti anni dopo, pungolato da uno dei suoi lettori, il narratore decide di riprendere quella struggente ricerca, e per prima cosa si rivolge ai collezionisti di biciclette e rigattieri. I loro negozi, stipati di tesori e vecchie cianfrusaglie, scrigni della vita materiale di un tempo, diventano la soglia di un percorso che, attraverso una serie di incontri e seguendo tracce sempre più impalpabili fotografie, collage composti con le ali di farfalle, audiocassette e ricordi, si addentra nella storia di Taiwan, fino al nocciolo doloroso del dominio giapponese e della Seconda guerra mondiale. Per cercare di chiarire il mistero della sparizione del padre, il narratore dovrà stabilire con ogni persona incontrata nel corso della sua ricerca un patto di fiducia, ascoltarne la storia, ricevere un indizio, lo stesso patto che Wu Ming-yi propone al lettore. Accettandolo ci si immerge in una lettura profondamente commovente e ipnotica, un viaggio intimo e meditativo nella complessità e nella ricchezza di Taiwan."}, "101754": {"t": "Il diritto dell'informazione e della comunicazione nell'era digitale", "a": "Paolo Caretti", "trama": "La disciplina del diritto dell'informazione ha conosciuto una svolta significativa: lo sviluppo di nuove tecnologie ha progressivamente reso fungibile una pluralità di mezzi di comunicazione per l'esercizio di attività riconducibili alla nozione di informazione. Attività che in passato contavano su una regolamentazione distinta (stampa, radiofonia, televisione), a seconda del vettore utilizzato, conoscono ora una convergenza che investe anche la normativa del settore. La nuova edizione del manuale illustra questo processo in relazione al quadro giuridico di riferimento, prestando una rinnovata e particolare attenzione all'ondata regolatoria proveniente dall'Unione europea: una serie di fonti (su tutti il DSA, il DMA e, da ultimo, l'AI ACT) che ripresentano con forza a tutti gli operatori del diritto le specifiche questioni che le libertà fondamentali pongono nel contesto della Rete."}, "101924": {"t": "Lo specchio americano", "a": "Simone Pieranni", "trama": "Citando curiosità, fraintendimenti e occasioni d'incontro fra due civiltà che da sempre si osservano a distanza, Pieranni racconta le storie di intellettuali, scrittori e pensatori cinesi che hanno rielaborato l'immaginario americano, prima adorato (e copiato) e poi rigettato, restituendo il riflesso di una Cina che non si sente più inferiore. Un riflesso, soprattutto, che riguarda noi europei, stretti fra questi due giganti nella posizione più scomoda: in mezzo. C'è stato un tempo in cui per un giovane cinese mangiare pollo fritto da KFC a Pechino era un atto di trasgressione, e guardare Titanic al cinema significava sognare un futuro come quello di Los Angeles. Per decenni, la Cina ha osservato gli Stati Uniti con una fascinazione magnetica, un misto di desiderio e complesso d'inferiorità. L'America non era solo un partner o un nemico: era lo specchio in cui la Cina cercava la propria immagine riflessa per capire cosa sarebbe diventata «da grande». Oggi quel mondo è finito e quelle immagini sono cambiate. In un presente in cui tutti si affannano a decifrare le ambizioni di Pechino, per capire dove stia andando la Cina dobbiamo capire cosa pensano i cinesi dell'Occidente. In queste pagine, Simone Pieranni ci accompagna nel complesso rapporto fra i due Paesi, ripercorrendo oltre un secolo di relazioni culturali: dall'epoca di Mao alla Guerra Fredda, dalle riforme di Deng Xiaoping al «sogno cinese» di Xi Jinping, fino alle sfide dell'intelligenza artificiale. Ne emerge un sentimento ambivalente di amore e odio, e una lunga fascinazione della Cina nei confronti degli Stati Uniti, talvolta con effetti paradossali, come nel caso dei giovani cinesi che guardano con simpatia a Trump e al fenomeno MAGA. Una fascinazione che, tuttavia, negli ultimi anni è cambiata: la Cina è passata dall'essere uno dei Paesi più poveri al mondo a divenire una superpotenza, e in questo percorso l'America è sempre stata lo specchio in cui cercarsi, il gigante da sfidare e, forse, da superare."}};
+(function () {
+  const sintesi = window.speechSynthesis;
+  if (!sintesi || typeof SpeechSynthesisUtterance === 'undefined') {
+    document.getElementById('noVoce').hidden = false;
+    document.querySelectorAll('.leggi').forEach(b => b.hidden = true);
+    return;
+  }
+  let attivo = null;
+  function vocaleItaliana() {
+    const v = sintesi.getVoices();
+    return v.find(x => /^it[-_]IT/i.test(x.lang) && x.localService) || v.find(x => /^it/i.test(x.lang)) || null;
+  }
+  function reimposta() {
+    if (attivo) { attivo.setAttribute('aria-pressed', 'false'); attivo.textContent = attivo.dataset.etichetta; }
+    attivo = null;
+  }
+  function pezzi(testo) {
+    // frasi brevi: alcuni browser si fermano con testi lunghi
+    const frasi = testo.match(/[^.!?…]+[.!?…»"]*\s*/g) || [testo];
+    const out = []; let cur = '';
+    for (const f of frasi) { if ((cur + f).length > 220 && cur) { out.push(cur); cur = ''; } cur += f; }
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+  document.querySelectorAll('.leggi').forEach(btn => {
+    btn.dataset.etichetta = btn.textContent;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      const eraQuesto = attivo === btn;
+      sintesi.cancel();
+      reimposta();
+      if (eraQuesto) return;
+      const l = LIBRI[btn.dataset.cod];
+      if (!l) return;
+      const parti = pezzi(l.t + '. Di ' + l.a + '. ' + l.trama);
+      const voce = vocaleItaliana();
+      attivo = btn;
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = '■ Ferma';
+      parti.forEach((p, i) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.lang = 'it-IT';
+        u.rate = 1.1;
+        if (voce) u.voice = voce;
+        if (i === parti.length - 1) u.onend = () => { if (attivo === btn) reimposta(); };
+        u.onerror = () => { if (attivo === btn) reimposta(); };
+        sintesi.speak(u);
+      });
+    });
+  });
+  if (sintesi.onvoiceschanged !== undefined) sintesi.onvoiceschanged = () => {};
+  window.addEventListener('pagehide', () => sintesi.cancel());
+})();
+</script>
+
+</body></html>
