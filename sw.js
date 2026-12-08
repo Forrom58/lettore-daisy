@@ -3,16 +3,16 @@
 // - Per i file dell'app si prova prima la rete (così gli aggiornamenti arrivano subito),
 //   e se manca la connessione si usa la copia salvata.
 // Quando si pubblica una nuova versione, cambiare il numero qui sotto.
-const CACHE_NAME = 'daisy-offline-v18';
+const CACHE_NAME = 'daisy-offline-v19';
 
 const APP_FILES = [
     './',
     'index.html',
     'manifest.json',
-    'icona_app_daisy.svg',
-    'icon-192.png',
-    'icon-512.png',
-    'apple-touch-icon.png'
+    'apple-touch-icon-v2.png',
+    'icon-192-v2.png',
+    'icon-512-v2.png',
+    'icon-maskable-512-v2.png'
 ];
 
 const CDN_FILES = [
