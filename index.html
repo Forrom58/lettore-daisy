@@ -72,7 +72,7 @@
                 <div class="flex flex-col justify-center overflow-hidden flex-1">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-xs text-yellow-brand font-bold uppercase tracking-wider whitespace-nowrap">Lettore di libri DAISY</p>
-                        <span id="versione" class="text-xs text-gray-400 whitespace-nowrap">v2.0.0</span>
+                        <span id="versione" class="text-xs text-gray-400 whitespace-nowrap">v2.0.1</span>
                     </div>
                     <h1 class="text-lg font-bold leading-tight whitespace-nowrap truncate">Ascolta senza barriere</h1>
                 </div>
@@ -1380,7 +1380,7 @@ function lastIndexAtOrBefore(list, t, key) {
                 h('pause', () => { if (isPlaying) pausePlayback(); });
                 h('stop', () => { if (isPlaying) pausePlayback(); });
             }
-            h('previoustrack', () => playChapter(currentChapterIndex - 1, isPlaying));
+            h('previoustrack', () => capitoloIndietro(isPlaying));
             h('nexttrack', () => playChapter(currentChapterIndex + 1, isPlaying));
             h('seekbackward', () => jumpTime(-15));
             h('seekforward', () => jumpTime(30));
@@ -1939,6 +1939,21 @@ function lastIndexAtOrBefore(list, t, key) {
             seekBook(book.chapters[index].t + startTime, autoPlay);
         }
 
+        // Capitolo indietro: se il capitolo è partito da più di 3 secondi torna al suo inizio,
+        // altrimenti (seconda pressione entro 3 secondi) va al capitolo precedente.
+        function sceltaIndietro() {
+            const dentro = bookTime() - chapterBounds(currentChapterIndex).start;
+            if (dentro > 3) return { indice: currentChapterIndex, tipo: 'inizio' };
+            if (currentChapterIndex === 0) return { indice: 0, tipo: 'primo' };
+            return { indice: currentChapterIndex - 1, tipo: 'precedente' };
+        }
+        function capitoloIndietro(autoPlay) {
+            if (!book) return null;
+            const sc = sceltaIndietro();
+            playChapter(sc.indice, autoPlay);
+            return sc.tipo;
+        }
+
         function jumpTime(secondsToAdd) {
             if (!book) return;
             seekBook(bookTime() + secondsToAdd);
@@ -1952,7 +1967,7 @@ function lastIndexAtOrBefore(list, t, key) {
             seekBook(b.start + percentage * (b.end - b.start));
         });
 
-        prevBtn.addEventListener('click', () => playChapter(currentChapterIndex - 1, isPlaying));
+        prevBtn.addEventListener('click', () => capitoloIndietro(isPlaying));
         nextBtn.addEventListener('click', () => playChapter(currentChapterIndex + 1, isPlaying));
         skipBackBtn.addEventListener('click', () => jumpTime(-15));
         skipForwardBtn.addEventListener('click', () => jumpTime(30));
@@ -2143,9 +2158,10 @@ function lastIndexAtOrBefore(list, t, key) {
             });
             document.getElementById('tPrev').addEventListener('click', () => {
                 if (!book) return;
-                if (currentChapterIndex === 0) { annuncia('Sei già al primo capitolo.'); return; }
-                playChapter(currentChapterIndex - 1, isPlaying);
-                annuncia(`Capitolo ${currentChapterIndex + 1}: ${book.chapters[currentChapterIndex].title}`);
+                const tipo = capitoloIndietro(isPlaying);
+                if (tipo === 'inizio') annuncia('Inizio capitolo.');
+                else if (tipo === 'primo') annuncia('Sei già al primo capitolo.');
+                else annuncia(`Capitolo ${currentChapterIndex + 1}: ${book.chapters[currentChapterIndex].title}`);
             });
             document.getElementById('tNext').addEventListener('click', () => {
                 if (!book) return;
@@ -2298,7 +2314,11 @@ function lastIndexAtOrBefore(list, t, key) {
                 } else if ((comando.includes('avanti') && comando.includes('capitolo')) || comando.includes('capitolo successivo')) {
                     parla("Capitolo successivo", false, () => playChapter(currentChapterIndex + 1, true));
                 } else if ((comando.includes('indietro') && comando.includes('capitolo')) || comando.includes('capitolo precedente')) {
-                    parla("Capitolo precedente", false, () => playChapter(currentChapterIndex - 1, true));
+                    const sc = book ? sceltaIndietro() : null;
+                    if (!sc) parla("Nessun libro caricato", false);
+                    else if (sc.tipo === 'inizio') parla("Inizio capitolo", false, () => playChapter(sc.indice, true));
+                    else if (sc.tipo === 'primo') parla("Sei già al primo capitolo", false, () => playChapter(0, true));
+                    else parla("Capitolo precedente", false, () => playChapter(sc.indice, true));
                 } else if (comando.includes('leggi') || comando.includes('play')) {
                     parla("In riproduzione", false, riprendiAscolto);
                 } else if (comando.includes('stop') || comando.includes('ferma')) {
